@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AK | Mechanical Design Engineer</title>
+
+<style>
+:root{
+  --bg:#0b0d11;
+  --panel:#1a1e26;
+  --steel:#cfd3d8;
+  --yellow:#f2b705;
+  --dim:#7a7f87;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+  font-family:Segoe UI,system-ui;
+  background:radial-gradient(circle at top,#151924,#07090d);
+  color:var(--steel);
+  overflow-x:hidden;
+}
+
+/* CINEMATIC VIGNETTE */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(circle,transparent 40%,rgba(0,0,0,.55));
+  z-index:0;
+}
+
+/* NAV */
+nav{
+  position:fixed;
+  top:0;width:100%;
+  padding:14px 8%;
+  background:#07090d;
+  display:flex;
+  justify-content:space-between;
+  z-index:10;
+}
+nav a{
+  color:var(--steel);
+  margin-left:25px;
+  text-decoration:none;
+}
+nav a:hover{color:var(--yellow)}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+}
+.hero h1{
+  font-size:clamp(2.5rem,5vw,4rem);
+  color:#fff;
+}
+.hero span{color:var(--yellow)}
+.hero p{
+  margin-top:14px;
+  color:var(--dim);
+}
+.hero button,.resume-btn{
+  margin-top:30px;
+  padding:14px 36px;
+  border:2px solid var(--yellow);
+  background:none;
+  color:var(--yellow);
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+}
+.hero button:hover,.resume-btn:hover{
+  box-shadow:0 0 25px rgba(242,183,5,.6);
+  transform:translateY(-3px);
+}
+
+/* GEARS */
+.gear{
+  position:absolute;
+  opacity:.12;
+}
+.slow{animation:gearCW 70s linear infinite}
+.fast{animation:gearCCW 45s linear infinite}
+
+@keyframes gearCW{to{transform:rotate(360deg)}}
+@keyframes gearCCW{to{transform:rotate(-360deg)}}
+
+/* SECTIONS */
+section{
+  padding:110px 8%;
+  position:relative;
+}
+section::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg,transparent,rgba(242,183,5,.03),transparent);
+  animation:drift 12s linear infinite;
+  pointer-events:none;
+}
+@keyframes drift{
+  from{transform:translateX(-20%)}
+  to{transform:translateX(20%)}
+}
+
+.title{
+  font-size:2rem;
+  color:#fff;
+  margin-bottom:40px;
+}
+
+/* REVEAL */
+.reveal{
+  opacity:0;
+  transform:translateY(60px) scale(.98);
+  will-change:transform,opacity;
+}
+.reveal.active{
+  opacity:1;
+  transform:none;
+}
+
+/* CARDS */
+.card{
+  background:var(--panel);
+  padding:30px;
+  border-radius:14px;
+  max-width:800px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <b>AK</b>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="experience.html">Experience</a>
+    <a href="projects.html">Projects</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <svg class="gear slow" style="top:15%;left:10%" width="180" viewBox="0 0 100 100">
+    <path fill="#f2b705" d="M50 30l5-10 10 5 10-5 5 10 10 5-5 10 5 10-10 5-5 10-10-5-10 5-5-10-10-5 5-10-5-10z"/>
+  </svg>
+
+  <div>
+    <h1>AK <span>Mechanical Design Engineer</span></h1>
+    <p>Gearbox Design • CAD • Manufacturing • Automation</p>
+    <button onclick="location.href='experience.html'">View Experience</button><br>
+    <a href="Ashok_V3_DE_6YOE.pdf" download class="resume-btn">Download Resume (PDF)</a>
+  </div>
+</section>
+
+<section>
+  <h2 class="title">Professional Summary</h2>
+  <div class="card reveal">
+    Mechanical Design Engineer with <b>5.5+ years</b> experience including
+    <b>4.2 years in industrial gearbox design</b>. Expertise in GA creation,
+    bearing selection, gear calculation, manufacturing drawings,
+    and shop-floor engineering support. Strong interest in
+    <b>design automation and engineering software integration</b>.
+  </div>
+</section>
+
+<script>
+const obs=new IntersectionObserver(e=>{
+  e.forEach(x=>{
+    if(x.isIntersecting){
+      x.target.classList.add("active");
+      obs.unobserve(x.target);
+    }
+  });
+},{threshold:.15,rootMargin:"0px 0px -60px 0px"});
+document.querySelectorAll(".reveal").forEach(el=>obs.observe(el));
+</script>
+
+</body>
+</html>
